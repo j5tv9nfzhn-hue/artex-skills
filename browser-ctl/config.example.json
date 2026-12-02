@@ -1,0 +1,57 @@
+{
+  "_comment": "复制为 config.json（或用环境变量 ARTEX_BROWSER_CONFIG 指定其它路径）。config.json 已在 .gitignore 内：代理、密钥、profile 路径只留本地。本文件以 _ 开头的键是注释，加载时忽略。",
+
+  "_comment_engine": "引擎选择（对齐 grokRegister-cpa 的 register_mode 思路：能走协议就不开浏览器）。chrome = DrissionPage 驱动本机 Chrome；protocol = curl_cffi 纯 HTTP，复用已导出的 storage_state；hybrid = 先 protocol，被判为受控（403/429/503 或 CF 标记）时自动切 chrome。",
+  "engine": "chrome",
+
+  "_comment_chrome": "chrome_path 留空 = 自动找本机 Chrome（本机为 C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe）。local_port=0 表示自动挑空闲端口；unique_profile=true 每次起独立临时 profile，绝不碰你日常使用的 Chrome 用户数据。",
+  "chrome_path": "",
+  "local_port": 0,
+  "unique_profile": true,
+  "profile_dir": "",
+
+  "_comment_window": "headless=false + offscreen=true = 屏外有界面内核（过 Cloudflare 更稳，真 headless 指纹易被识别）。窗口只挪到屏外、不最小化不隐藏：minimize/hide 会让 Chrome 停止出帧，截图直接 30s 超时。要彻底隐身再显式开下面两项。",
+  "headless": false,
+  "offscreen": true,
+  "offscreen_minimize": false,
+  "offscreen_hide": false,
+
+  "_comment_fingerprint": "无界面内核默认 UA 含 HeadlessChrome，会被识别；这里显式覆写成与本机 Chrome 主版本一致的 UA。block_hosts 挡掉 Google 更新/遥测，避免污染流量留痕。",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "load_mode": "normal",
+  "incognito": false,
+  "mute": true,
+  "ignore_certificate_errors": true,
+  "extensions": [],
+  "block_hosts": [
+    "update.googleapis.com",
+    "clients2.google.com",
+    "clients4.google.com",
+    "optimizationguide-pa.googleapis.com",
+    "safebrowsing.googleapis.com"
+  ],
+
+  "_comment_proxy": "proxy 填 http://127.0.0.1:7897 或 socks5://127.0.0.1:7897，浏览器与 protocol 引擎共用同一出口。要接 ARTEX 自己的流量留痕，就填它内置捕获代理的地址（server_logs 里「已挂捕获代理」那条）；环境变量 ARTEX_BROWSER_PROXY 优先级最高。",
+  "proxy": "",
+
+  "timeout_base": 10,
+  "timeout_page_load": 30,
+  "timeout_script": 30,
+  "retry_times": 3,
+  "retry_interval": 2,
+
+  "_comment_limits": "所有回传给 LLM 的体积上限（防上下文爆掉）。超出部分落盘到 evidence_dir，返回值只给预览 + 文件路径——与 grokRegister-cpa 的 nsfw_pending.txt 队列同思路：丢不掉就落盘补处理。",
+  "snapshot_max_nodes": 400,
+  "body_limit": 20000,
+  "capture_limit": 200,
+  "_comment_capture_types": "browser_network_requests 清单的资源类型过滤器。**必须含 document**，否则刚导航完查留痕是空的（主文档被滤掉）；填 [] 表示不过滤。",
+  "capture_types": ["document", "xhr", "fetch", "websocket"],
+  "max_tabs": 10,
+  "start_fail_threshold": 3,
+
+  "_comment_paths": "留空即用技能目录下的默认子目录（evidence/ screenshots/ storage_state/），全部 .gitignore。填绝对路径则原样使用。",
+  "evidence_dir": "",
+  "screenshot_dir": "",
+  "storage_state_dir": "",
+  "log_level": "info"
+}

@@ -1,0 +1,23 @@
+{
+  "engine": "chrome",
+  "chrome_path": "",
+  "local_port": 0,
+  "unique_profile": true,
+  "headless": false,
+  "offscreen": false,
+  "offscreen_minimize": false,
+  "offscreen_hide": false,
+  "load_mode": "normal",
+  "incognito": false,
+  "mute": true,
+  "ignore_certificate_errors": true,
+  "proxy": "direct://",
+  "timeout_base": 15,
+  "timeout_page_load": 45,
+  "timeout_script": 40,
+  "snapshot_max_nodes": 600,
+  "body_limit": 30000,
+  "capture_limit": 400,
+  "max_tabs": 10,
+  "log_level": "info"
+}
