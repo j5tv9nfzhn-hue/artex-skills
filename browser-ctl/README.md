@@ -4,7 +4,7 @@
 
 | | 上一代 | 现在 |
 | --- | --- | --- |
-| MCP | `npx` 起的 npm 包（stdio） | `E:\Python\python.exe mcp_server.py`（stdio，自研） |
+| MCP | `npx` 起的 npm 包（stdio） | `python mcp_server.py`（stdio，自研） |
 | 浏览器内核 | 需要先下载 chromium（**本机没有**，缓存目录 0.02 MB 空壳 → 连接报 `context canceled`） | DrissionPage 驱动**已装的 Chrome 158**，零下载 |
 | 配套 CLI | 全局 npm 包（**模块缺失**，`MODULE_NOT_FOUND`） | 无外部 CLI；MCP 工具 + `cmd/probe.py` 自检 |
 | 协议复放 | 无 | curl_cffi TLS 指纹降级 + storage_state 复用 |
@@ -46,16 +46,16 @@ mcp_server.py（stdio JSON-RPC）
 ## 环境要求
 
 - Windows + 本机 Chrome（或 Edge）；**不需要** Node / npx / npm
-- Python 3.9+（本机 `E:\Python\python.exe` = 3.13.17）
+- Python 3.9+（命令 `python` 或 `py -3`；示例环境 3.13）
 - 依赖见 `requirements.txt`：`DrissionPage==4.1.1.4`、`curl_cffi==0.17.0`、`psutil>=5.9.0`
 
 ## 安装
 
 ```bat
-E:\Python\python.exe -m pip install -r requirements.txt
+python -m pip install -r requirements.txt
 copy config.example.json config.json
-E:\Python\python.exe -m pytest tests -q
-E:\Python\python.exe cmd\probe.py
+python -m pytest tests -q
+python cmd\probe.py
 ```
 
 `cmd/probe.py`（或双击 `start-probe.cmd`）跑 9 步端到端自检：起 Chrome → 导航 → ref 交互 → JS → 留痕 → 截图 → storage_state → 协议请求 → document-start 注入。**全程不触外网**（用本地临时页 + Chrome 自身的 DevTools 端点）。全通过再接进 ARTEX。
@@ -87,14 +87,14 @@ E:\Python\python.exe cmd\probe.py
 
 ## 运行
 
-接进 ARTEX（已按此写好库中 `mcp_servers` id=2）：
+接进 ARTEX（在 `mcp_servers` 中新增/更新一行）：
 
 | 字段 | 值 |
 | --- | --- |
 | `name` | `browser-ctl` |
 | `transport` | `stdio` |
-| `command` | `E:\Python\python.exe` |
-| `args` | `["C:\\Users\\Administrator\\Desktop\\ARTEX程序\\skills\\browser-ctl\\mcp_server.py"]` |
+| `command` | `python`（或 `py`） |
+| `args` | `["<ARTEX_ROOT>/skills/browser-ctl/mcp_server.py"]` |
 | `enabled` | `true` |
 
 手动跑：`start-mcp.cmd`（可加 `--headless` / `--headed` / `--config=path` / `--proxy <url>`）。
@@ -172,7 +172,7 @@ skills/browser-ctl/
 
 ## 回滚与改名说明
 
-**上一代实现的备份已按要求删除**（原技能目录与 `mcp_servers` 原行都不再保留）。当前库内 `mcp_servers` id=2 的真实值：`name=browser-ctl`、`transport=stdio`、`command=E:\Python\python.exe`、`args=["<本目录>\mcp_server.py"]`、`enabled=true`。
+**上一代实现的备份已按要求删除**（原技能目录与 `mcp_servers` 原行都不再保留）。在 ARTEX 的 `mcp_servers` 中注册为：`name=browser-ctl`、`transport=stdio`、`command=python`、`args=["<ARTEX_ROOT>/skills/browser-ctl/mcp_server.py"]`、`enabled=true`。
 
 要退回上一代：自行装回那个 npm 包，把 `command` 改回 `npx`、`args` 换成 `["<包名>", "--headless"]` 即可——本技能内不再保留其名称与文件。
 

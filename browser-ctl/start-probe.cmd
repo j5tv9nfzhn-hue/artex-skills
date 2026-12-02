@@ -9,7 +9,7 @@ cd /d "%~dp0"
 
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
-if not defined ARTEX_PYTHON set "ARTEX_PYTHON=E:\Python\python.exe"
+if not defined ARTEX_PYTHON set "ARTEX_PYTHON=python"
 if not exist "%ARTEX_PYTHON%" set "ARTEX_PYTHON=python"
 
 "%ARTEX_PYTHON%" cmd\probe.py %*
